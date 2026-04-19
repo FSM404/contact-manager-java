@@ -1,19 +1,19 @@
 package com.example;
 
-public class Contact{
-    private String nama;
+public class Contact {
+    private String name;
     private int nomorTelepon;
+    
     public String getName(){
-        return nama;
+        return name;
     }
     public int getNomorTelepon(){
         return nomorTelepon;
     }
-    public void setName(String Nama){
-        this.nama = Nama;
+    public void setName(String name){
+        this.name = name;
     }
-    public void setNomorTelepon(int NomorTelepon){
-        this.nomorTelepon = NomorTelepon;
+    public void setNomorTelepon(int nomorTelepon){
+        this.nomorTelepon = nomorTelepon;
     }
 }
-
