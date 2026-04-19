@@ -37,7 +37,7 @@ try (Connection conn = DatabaseConfig.getConnection();
     pstmt.setString(1, nama);
     pstmt.setString(2, String.valueOf(nomor));
     pstmt.executeUpdate();     
-System.out.println("Berhasil disimpan ke Database!");
+System.out.println(ConsoleColor.GREEN + "Berhasil disimpan ke Database!"  + ConsoleColor.RESET);
 } catch (SQLException e) {
     System.out.println("Gagal simpan: " + e.getMessage());
 }         
@@ -110,7 +110,7 @@ System.out.println("Berhasil disimpan ke Database!");
        else if (yn.equalsIgnoreCase("no")){
            Y = false;
        } else{
-           System.out.println("input tidak diizinkan!");
+           System.out.println(ConsoleColor.RED + "input tidak diizinkan!"+ ConsoleColor.RESET);
        }
        }
    }catch(Exception e){
