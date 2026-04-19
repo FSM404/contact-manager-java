@@ -40,4 +40,14 @@ public class ContactDAO {
             return pstmt.executeUpdate() > 0;
         }
     }
+    public boolean update(String nama, int nomorBaru) throws SQLException {
+    String sql = "UPDATE contacts SET nomor = ? WHERE nama = ?";
+    try (Connection conn = DatabaseConfig.getConnection();
+         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setString(1, String.valueOf(nomorBaru));
+        pstmt.setString(2, nama);
+        return pstmt.executeUpdate() > 0;
+    }
+}
+
 }

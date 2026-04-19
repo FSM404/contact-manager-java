@@ -10,7 +10,7 @@ public class Main {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n1. Tambah | 2. Lihat | 3. Hapus | 4. Cari | 5. Keluar");
+            System.out.println("\n1. Tambah | 2. Lihat | 3. Hapus | 4. Cari | 5. Update | 6. Keluar");
             System.out.print("Pilih: ");
             String opsi = input.nextLine();
 
@@ -45,8 +45,19 @@ public class Main {
                         .forEach(c -> System.out.println("🔍 " + c.getName()));
 
                 } else if (opsi.equals("5")) {
-                    running = false;
-                }
+    System.out.println("========== Update Nomor ==========");
+    System.out.print("Nama kontak yang akan diubah: ");
+    String nama = input.nextLine();
+    System.out.print("Masukkan nomor baru: ");
+    int nomorBaru = input.nextInt();
+    input.nextLine();
+
+    if (dao.update(nama, nomorBaru)) {
+        System.out.println(ConsoleColor.GREEN + "Berhasil diperbarui!" + ConsoleColor.RESET);
+    } else {
+        System.out.println(ConsoleColor.RED + "Kontak tidak ditemukan!" + ConsoleColor.RESET);
+    }
+} else if (opsi.equals("6")) {running = false;}
             } catch (Exception e) {
                 System.out.println(ConsoleColor.RED + "Error: " + e.getMessage() + ConsoleColor.RESET);
             }
